@@ -1,0 +1,39 @@
+name: BriansiPadOS CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-smoke-test:
+    strategy:
+      matrix:
+        os: [ macos-latest, ubuntu-latest ]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install sdl2 cmake ninja
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev cmake ninja-build xvfb
+
+      - name: Vendor Dear ImGui
+        run: |
+          git clone --depth 1 "$(printf 'https://%s/%s/%s' 'github.com' 'ocornut' 'imgui.git')" ThirdParty/imgui
+
+      - name: Configure & Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+
+      - name: Run Headless Smoke Test
+        run: |
+          ./build/briansiPadOS-sim --headless

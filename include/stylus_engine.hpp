@@ -24,12 +24,17 @@ struct InkStroke {
 class StylusEngine {
 public:
     void set_palm_rejection(bool enabled) { palm_rejection_ = enabled; }
+    [[nodiscard]] bool palm_rejection() const { return palm_rejection_; }
+    [[nodiscard]] bool is_drawing() const { return active_; }
     [[nodiscard]] bool should_accept_input(const GestureEvent& ev) const;
 
-    void begin_stroke(float x, float y, float pressure, float altitude, uint64_t ts_us);
+    void begin_stroke(float x, float y, float pressure, float altitude, uint64_t ts_us, uint32_t rgba = 0x1E293BFF);
     void append_sample(float x, float y, float pressure, float altitude, uint64_t ts_us);
     void end_stroke();
+    void clear_strokes();
 
+    [[nodiscard]] const InkStroke& current_stroke() const { return current_stroke_; }
+    [[nodiscard]] const std::vector<InkStroke>& strokes() const { return completed_strokes_; }
     [[nodiscard]] std::size_t stroke_count() const { return completed_strokes_.size(); }
 
 private:
