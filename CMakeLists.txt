@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(BriansiPadOS VERSION 0.2.0 LANGUAGES CXX)
+project(BriansiPadOS VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -18,6 +18,9 @@ set(IMGUI_SOURCES
     ${IMGUI_DIR}/backends/imgui_impl_sdlrenderer2.cpp
 )
 
+add_library(bsipados_net STATIC deps/BriansSoftwareNet/src/bs_net.c src/net/iPadNetBridge.cpp)
+target_include_directories(bsipados_net PUBLIC deps/BriansSoftwareNet/include)
+
 add_executable(briansiPadOS-sim
     src/main.cpp
     src/stage_manager.cpp
@@ -33,7 +36,7 @@ target_include_directories(briansiPadOS-sim PRIVATE
     ${IMGUI_DIR}/backends
 )
 
-target_link_libraries(briansiPadOS-sim PRIVATE SDL2::SDL2 ${CMAKE_DL_LIBS})
+target_link_libraries(briansiPadOS-sim PRIVATE bsipados_net SDL2::SDL2 ${CMAKE_DL_LIBS})
 
 add_library(calculator_bsapp MODULE
     plugins/calculator/calculator_plugin.cpp
