@@ -2,17 +2,25 @@ name: BriansiPadOS CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ '**' ]
     tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
-  build-and-smoke-test:
+  build-and-test:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ macos-latest, ubuntu-latest ]
+        include:
+          - { os: macos-latest, sanitize: 'OFF' }
+          - { os: ubuntu-latest, sanitize: 'OFF' }
+          - { os: ubuntu-latest, sanitize: 'ON' }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v4
@@ -25,17 +33,12 @@ jobs:
 
       - name: Install dependencies (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev cmake ninja-build xvfb
-
-      - name: Vendor Dear ImGui
-        run: |
-          git clone --depth 1 "$(printf 'https://%s/%s/%s' 'github.com' 'ocornut' 'imgui.git')" ThirdParty/imgui
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev cmake ninja-build
 
       - name: Configure & Build
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-          cmake --build build -j
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBSIPADOS_SANITIZE=${{ matrix.sanitize }}
+          cmake --build build
 
-      - name: Run Headless Smoke Test
-        run: |
-          ./build/briansiPadOS-sim --headless
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
