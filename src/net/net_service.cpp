@@ -2,6 +2,7 @@
 #include "bs_net.h"
 #include <algorithm>
 #include <cctype>
+#include <chrono>
 #include <cstdlib>
 #include <vector>
 #include <utility>
@@ -18,14 +19,17 @@ UserNat* g_nat = nullptr; // set before the stack starts; the stack's callbacks 
 int nic_send(const void* f, uint32_t n) { return g_nat ? g_nat->send_frame(static_cast<const uint8_t*>(f), n) : -1; }
 int nic_recv(void* b, uint32_t n) { return g_nat ? g_nat->recv_frame(static_cast<uint8_t*>(b), n) : 0; }
 void nic_mac(uint8_t m[6]) { UserNat::mac(m); }
+// Real time limits, however fast this computer polls.
+uint32_t nic_now_ms() {
+    using namespace std::chrono;
+    return static_cast<uint32_t>(duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count());
+}
 
 std::string lower(std::string s) {
     for (char& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     return s;
 }
 
-// bs_net builds its DNS and HTTP requests in fixed buffers without length checks,
-// so nothing longer than this may reach it.
 bool valid_host(const std::string& h) {
     if (h.empty() || h.size() > 200) return false;
     std::size_t label = 0;
@@ -41,7 +45,7 @@ bool valid_host(const std::string& h) {
     }
     return label > 0;
 }
-constexpr std::size_t kMaxPath = 220;
+constexpr std::size_t kMaxPath = 1100; // with a 200-character host, still one packet
 constexpr int kMaxBody = 1 << 20;
 } // namespace
 
@@ -151,7 +155,7 @@ void NetService::run() {
     static std::mutex one_stack; // a second NetService waits for the first to finish
     std::lock_guard only(one_stack);
     g_nat = nat_.get();
-    const bs_net_nic_ops_t ops{nic_send, nic_recv, nic_mac, nullptr};
+    const bs_net_nic_ops_t ops{nic_send, nic_recv, nic_mac, nullptr, nic_now_ms};
     bs_net_init(&ops);
     if (bs_net_get_config()->dhcp_bound) {
         char ip[20];
@@ -225,12 +229,14 @@ WebPage NetService::fetch_now(const std::string& start) {
             return page;
         }
         if (u.path.size() > kMaxPath) {
-            page.error = "That address is too long for BriansSoftwareNet (220 characters after the host name).";
+            page.error = "That address is too long for BriansSoftwareNet (1100 characters after the host name).";
             return page;
         }
         const int n = bs_net_http_get(u.host.c_str(), u.path.c_str(), buf.data(), kMaxBody);
         if (n == -1) { page.error = "Could not find " + u.host + "."; return page; }
         if (n == -2) { page.error = u.host + " did not accept the connection."; return page; }
+        if (n == BS_NET_ERR_TIMEOUT) { page.error = u.host + " stopped answering."; return page; }
+        if (n == BS_NET_ERR_RESET) { page.error = u.host + " closed the connection before the page was complete."; return page; }
         if (n <= 0) { page.error = u.host + " sent nothing back."; return page; }
         WebPage next;
         next.url = page.url;

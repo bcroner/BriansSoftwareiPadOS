@@ -125,7 +125,8 @@ int main() {
     p = net.fetch("http://site.test/silent").get();
     CHECK(!p.ok && p.error.find("sent nothing") != std::string::npos);
     CHECK(!net.fetch("http://missing.test/").get().ok);
-    CHECK(!net.fetch("http://site.test/" + std::string(600, 'a')).get().ok); // would overrun the request buffer
+    CHECK(!net.fetch("http://site.test/" + std::string(1500, 'a')).get().ok); // too long for one packet
+    CHECK(net.fetch("http://site.test/" + std::string(600, 'a')).get().ok);
     closed = true;
     p = net.fetch("http://closed.test/").get();
     CHECK(!p.ok && p.error.find("did not accept") != std::string::npos);
