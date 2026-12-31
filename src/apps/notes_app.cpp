@@ -2,6 +2,10 @@
 #include "stylus_engine.hpp"
 #include <cmath>
 #include <filesystem>
+#include <algorithm>
+#include <vector>
+#include <string>
+#include <memory>
 
 namespace brians::ipados {
 

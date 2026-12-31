@@ -1,5 +1,6 @@
 #pragma once
 #include "app.hpp"
+#include <memory>
 
 namespace brians::ipados {
 std::unique_ptr<App> make_files(AppServices& s);

@@ -5,6 +5,9 @@
 #include <ctime>
 #include <filesystem>
 #include <sstream>
+#include <utility>
+#include <vector>
+#include <string>
 
 namespace brians::ipados {
 

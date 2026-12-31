@@ -8,6 +8,9 @@
 #include <sys/socket.h>
 #include <thread>
 #include <unistd.h>
+#include <cstdlib>
+#include <optional>
+#include <string>
 
 using namespace brians::ipados;
 

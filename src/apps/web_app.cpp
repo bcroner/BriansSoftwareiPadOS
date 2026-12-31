@@ -2,6 +2,11 @@
 #include "html_text.hpp"
 #include <algorithm>
 #include <chrono>
+#include <utility>
+#include <vector>
+#include <string>
+#include <memory>
+#include <future>
 
 namespace brians::ipados {
 

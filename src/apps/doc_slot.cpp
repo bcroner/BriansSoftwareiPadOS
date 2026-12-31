@@ -1,6 +1,8 @@
 #include "app.hpp"
 #include <algorithm>
 #include <filesystem>
+#include <vector>
+#include <string>
 
 namespace brians::ipados {
 

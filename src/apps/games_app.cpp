@@ -2,6 +2,7 @@
 #include "games.hpp"
 #include <algorithm>
 #include <cmath>
+#include <memory>
 
 namespace brians::ipados {
 

@@ -1,6 +1,8 @@
 #include "apps.hpp"
 #include <ctime>
 #include <filesystem>
+#include <string>
+#include <memory>
 
 namespace brians::ipados {
 

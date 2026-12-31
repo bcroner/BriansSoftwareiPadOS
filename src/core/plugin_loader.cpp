@@ -1,6 +1,11 @@
 #include "plugin_loader.hpp"
 #include <algorithm>
 #include <dlfcn.h>
+#include <utility>
+#include <vector>
+#include <string>
+#include <memory>
+#include <filesystem>
 
 namespace brians::ipados {
 

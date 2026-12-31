@@ -8,6 +8,11 @@
 #include <filesystem>
 #include <fstream>
 #include <thread>
+#include <utility>
+#include <unistd.h>
+#include <vector>
+#include <string>
+#include <memory>
 
 using namespace brians::ipados;
 namespace fs = std::filesystem;

@@ -1,6 +1,9 @@
 #include "dock_launcher.hpp"
 #include <algorithm>
 #include <cctype>
+#include <utility>
+#include <vector>
+#include <string>
 
 namespace brians::ipados {
 

@@ -4,6 +4,11 @@
 #include <cctype>
 #include <cstdlib>
 #include <vector>
+#include <utility>
+#include <functional>
+#include <string>
+#include <memory>
+#include <future>
 
 namespace brians::ipados {
 

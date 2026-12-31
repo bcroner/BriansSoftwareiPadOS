@@ -10,6 +10,10 @@
 #include <poll.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <utility>
+#include <optional>
+#include <vector>
+#include <string>
 
 namespace brians::ipados {
 

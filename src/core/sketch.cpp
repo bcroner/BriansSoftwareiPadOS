@@ -4,6 +4,9 @@
 #include <iomanip>
 #include <locale>
 #include <sstream>
+#include <utility>
+#include <vector>
+#include <string>
 
 namespace brians::ipados {
 

@@ -2,6 +2,8 @@
 #include "roboto_medium.inc"
 #include <algorithm>
 #include <cmath>
+#include <string>
+#include <map>
 
 namespace brians::ipados::ui {
 

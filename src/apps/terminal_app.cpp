@@ -2,6 +2,10 @@
 #include "html_text.hpp"
 #include "terminal_session.hpp"
 #include <chrono>
+#include <algorithm>
+#include <string>
+#include <memory>
+#include <future>
 
 namespace brians::ipados {
 

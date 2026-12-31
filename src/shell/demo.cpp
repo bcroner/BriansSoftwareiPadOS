@@ -3,6 +3,7 @@
 #include "sketch.hpp"
 #include "stylus_engine.hpp"
 #include <cmath>
+#include <vector>
 
 namespace brians::ipados {
 

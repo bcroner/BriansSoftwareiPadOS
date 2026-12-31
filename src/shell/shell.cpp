@@ -8,6 +8,11 @@
 #include <locale>
 #include <sstream>
 #include <utility>
+#include <cctype>
+#include <vector>
+#include <string>
+#include <memory>
+#include <filesystem>
 
 namespace brians::ipados {
 

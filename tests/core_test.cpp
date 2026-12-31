@@ -15,6 +15,9 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <unistd.h>
+#include <optional>
+#include <string>
 
 using namespace brians::ipados;
 namespace fs = std::filesystem;

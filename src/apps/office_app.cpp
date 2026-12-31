@@ -1,6 +1,9 @@
 #include "apps.hpp"
 #include "spreadsheet.hpp"
 #include <cctype>
+#include <algorithm>
+#include <string>
+#include <memory>
 
 namespace brians::ipados {
 

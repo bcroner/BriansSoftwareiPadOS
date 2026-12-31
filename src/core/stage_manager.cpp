@@ -1,5 +1,7 @@
 #include "stage_manager.hpp"
 #include <algorithm>
+#include <vector>
+#include <string>
 
 namespace brians::ipados {
 

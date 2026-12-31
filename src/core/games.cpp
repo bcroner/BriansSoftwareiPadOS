@@ -1,6 +1,9 @@
 #include "games.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <vector>
+#include <array>
 
 namespace brians::ipados {
 

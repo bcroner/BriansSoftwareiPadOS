@@ -2,6 +2,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <map>
+#include <string>
 
 namespace brians::ipados {
 

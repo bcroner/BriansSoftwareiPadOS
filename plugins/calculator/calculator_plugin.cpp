@@ -1,6 +1,7 @@
 #include "bsapp_abi.h"
 #include "calculator_core.hpp"
 #include <algorithm>
+#include <string>
 
 static const BsAppDescriptor kDesc = {
     BSAPP_ABI_VERSION,

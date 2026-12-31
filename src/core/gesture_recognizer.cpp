@@ -1,6 +1,7 @@
 #include "gesture_recognizer.hpp"
 #include <algorithm>
 #include <cmath>
+#include <optional>
 
 namespace brians::ipados {
 

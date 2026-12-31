@@ -1,4 +1,7 @@
 #include "app.hpp"
+#include <algorithm>
+#include <string>
+#include <memory>
 
 namespace brians::ipados {
 

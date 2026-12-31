@@ -7,6 +7,9 @@
 #include <cstring>
 #include <set>
 #include <vector>
+#include <utility>
+#include <string>
+#include <map>
 
 namespace brians::ipados {
 

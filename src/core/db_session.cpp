@@ -4,6 +4,10 @@
 #include <cctype>
 #include <cstdio>
 #include <sstream>
+#include <utility>
+#include <vector>
+#include <string>
+#include <memory>
 
 namespace brians::ipados {
 
